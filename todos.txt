@@ -1,0 +1,35 @@
+works
+create card:-user id not adds
+show all flash cards
+create quiz in both model
+profile{aquracy=rigth/total}
+
+
+import React, { useEffect } from 'react'
+import Header from '../Components/Header/Header'
+import All from './All'
+function Home() {
+
+  useEffect(()=>{
+    tst()
+  })
+  const tst =  async()=>{
+   const reslt = await fetch('http://localhost:3000/',{
+    mode: 'no-cors'}) 
+
+    if (reslt.ok) {
+      console.log("Okk")
+    }
+    const data =await reslt.json()
+   console.log("rresult: ", data); 
+   
+  }
+  return (
+    <div>
+        <Header/>
+        <All/>
+    </div>
+  )
+}
+
+export default Home
